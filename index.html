@@ -7,20 +7,20 @@
 <meta name="description" content="ঢাকার ভিতরে, ঢাকার বাইরে ও সারা দেশে পার্সেল পাঠানোর আনুমানিক চার্জ ৬টি কুরিয়ারের মধ্যে তুলনা করো — সবচেয়ে কম খরচ ও সবচেয়ে দ্রুত ডেলিভারি এক নজরে।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ---- Design tokens (semantic, Figma-style) ---- */
 :root{
   --paper:#FAF6EE; --surface:#FFFDF8; --surface-2:#F1EBDD; --surface-3:#E7DFCC;
-  --ink:#1C1917; --ink-2:#44403C; --ink-3:#78716C;
+  --ink:#1C1917; --ink-2:#44403C; --ink-3:#716A63;
   --line:rgba(28,25,23,.12);
   --accent:#A83226; --accent-dark:#7E241B; --accent-soft:#F7E8E3;
   --amber:#B45309; --amber-soft:#FDF0DA;
   --good:#15803D; --good-soft:#E4F3E8;
   --danger:#B91C1C;
   --radius-lg:16px; --radius-md:12px; --radius-sm:10px; --radius-xs:8px;
-  --font-head:"Baloo Da 2","Hind Siliguri",system-ui,sans-serif;
-  --font-body:"Hind Siliguri",system-ui,-apple-system,sans-serif;
+  --font-head:"Baloo Da 2",system-ui,sans-serif;
+  --font-body:"Baloo Da 2",system-ui,-apple-system,sans-serif;
   --font-mono:ui-monospace,"SF Mono",Menlo,monospace;
   --ease:cubic-bezier(.22,.61,.21,1);
 }
@@ -80,11 +80,10 @@ input[type=range]{width:100%;accent-color:var(--accent);margin-top:12px}
 .chip:hover,.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .seg.two{grid-template-columns:repeat(2,1fr)}
-.seg button{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);border-radius:var(--radius-sm);padding:11px 8px;font-family:var(--font-body);font-size:.92rem;font-weight:500;cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease),border-color 150ms var(--ease)}
+.seg button{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);border-radius:var(--radius-sm);padding:12px 8px;font-family:var(--font-body);font-size:.92rem;font-weight:500;cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease),border-color 150ms var(--ease)}
 .seg button small{display:block;font-size:.78rem;color:var(--ink-3);font-weight:400}
 .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .seg button[aria-pressed="true"] small{color:rgba(255,255,255,.8)}
-.seg button:disabled{opacity:.45;cursor:not-allowed}
 .hint{font-size:.82rem;color:var(--ink-3);margin-top:8px}
 .calc-actions{display:flex;gap:10px;margin-top:4px}
 .btn-primary{flex:1;background:var(--accent);color:#fff;border:0;border-radius:var(--radius-sm);padding:13px 16px;font-family:var(--font-head);font-size:1.05rem;font-weight:600;cursor:pointer;transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
@@ -138,8 +137,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin-top:12px}
 .info h3{font-family:var(--font-head);font-size:1.1rem;font-weight:600;margin-bottom:10px}
 .info ol,.info ul{padding-left:20px;color:var(--ink-2);display:grid;gap:6px;font-size:.94rem}
 .info li::marker{color:var(--accent);font-weight:600}
-footer{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;color:var(--ink-3);font-size:.86rem;display:grid;gap:8px}
-footer strong{color:var(--ink-2)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;color:var(--ink-3);font-size:.86rem}
 /* ---- Dark-mode button treatments ---- */
 [data-theme="dark"] .btn-primary{background:var(--ink);color:var(--paper)}
 [data-theme="dark"] .btn-primary:hover{background:var(--surface-3)}
@@ -201,7 +199,7 @@ footer strong{color:var(--ink-2)}
       <input type="range" id="weightRange" min="0.1" max="10" step="0.1" value="1" data-i18n-aria="weightSliderAria" aria-label="ওজন স্লাইডার">
       <div class="chips" role="group" data-i18n-aria="chipsAria" aria-label="ওজনের দ্রুত বাছাই">
         <button type="button" class="chip" data-w="0.5">০.৫ কেজি</button>
-        <button type="button" class="chip" data-w="1">১ কেজি</button>
+        <button type="button" class="chip" data-w="1" aria-pressed="true">১ কেজি</button>
         <button type="button" class="chip" data-w="2">২ কেজি</button>
         <button type="button" class="chip" data-w="5">৫ কেজি</button>
       </div>
@@ -263,7 +261,6 @@ footer strong{color:var(--ink-2)}
   <div>
     <h3 data-i18n="infoTitle2">মনে রাখার কথা</h3>
     <ul>
-      <li data-i18n-html="info2a">সব রেট <strong>আনুমানিক</strong> — আসল রেট জানতে কুরিয়ারের হটলাইন বা শাখায় জিজ্ঞেস করো।</li>
       <li data-i18n="info2b">দূরের জেলা, চর বা পাহাড়ি এলাকায় সময় আর চার্জ দুটোই বাড়তে পারে।</li>
       <li data-i18n="info2c">ভঙ্গুর বা দামি জিনিসের জন্য প্যাকেজিং ভালো করে করো আর রসিদটা রেখে দাও।</li>
     </ul>
@@ -272,8 +269,7 @@ footer strong{color:var(--ink-2)}
 </main>
 
 <footer>
-  <p><strong data-i18n="footStrong">রেট পরিবর্তন হতে পারে — পাঠানোর আগে কুরিয়ারের কাছে যাচাই করো।</strong></p>
-  <p data-i18n="footSrc">তথ্যসূত্র: কুরিয়ারগুলোর প্রকাশিত আনুমানিক রেট-তালিকা ও সাধারণ বাজার-ধারণা। এই পাতাটি কোনো কুরিয়ারের অফিসিয়াল পাতা নয়।</p>
+  <p data-i18n="footSrc">তথ্যসূত্র: কুরিয়ারগুলোর প্রকাশিত রেট-তালিকা ও সাধারণ বাজার-ধারণা। এই পাতাটি কোনো কুরিয়ারের অফিসিয়াল পাতা নয়।</p>
 </footer>
 </div>
 
@@ -296,7 +292,7 @@ const STRINGS = {
 bn:{
   docTitle:"কুরিয়ার চার্জ তুলনা — Courier Charge Comparer BD",
   docDesc:"ঢাকার ভিতরে, ঢাকার বাইরে ও সারা দেশে পার্সেল পাঠানোর আনুমানিক চার্জ ৬টি কুরিয়ারের মধ্যে তুলনা করো — সবচেয়ে কম খরচ ও সবচেয়ে দ্রুত ডেলিভারি এক নজরে।",
-  brandTitle:"কুরিয়ার চার্জ তুলনা", brandSub:"Courier Charge Comparer BD · ৬টি কুরিয়ার, এক জায়গায়",
+  brandTitle:"কুরিয়ার চার্জ তুলনা", brandSub:"৬টি কুরিয়ার, এক জায়গায়",
   themeDark:"ডার্ক", themeLight:"লাইট", themeAria:"ডার্ক মোড বদলাও", langAria:"ভাষা বদলাও / Switch language",
   discTitle:"রেট পরিবর্তন হতে পারে — পাঠানোর আগে কুরিয়ারের কাছে যাচাই করো",
   discText:"এই পাতার সব রেট আনুমানিক ও প্রকাশিত ধারণার উপর ভিত্তি করে সাজানো — কোনোটিই কুরিয়ারের অফিসিয়াল নিশ্চিত রেট নয়। ওজন, এলাকা, ক্যাশ অন ডেলিভারি আর প্রমোশনের উপর আসল চার্জ বদলাতে পারে।",
@@ -315,26 +311,24 @@ bn:{
   sortAria:"সাজানো", sortLabel:"সাজাও:", sortPrice:"কম দাম আগে", sortTime:"দ্রুত আগে",
   infoTitle1:"হিসাবটা যেভাবে হয়",
   info1a:"১ কেজি পর্যন্ত বেস রেট — গন্তব্য অনুযায়ী আলাদা।",
-  info1b:"বাড়তি ওজন প্রতি পূর্ণ কেজি হিসাবে ধরা হয় — যেমন ২.৩ কেজি মানে ২ কেজি বাড়তি।",
+  info1b:"বাড়তি ওজন প্রতি শুরু হওয়া কেজি হিসাবে ধরা হয় — যেমন ২.৩ কেজি মানে ২ কেজি বাড়তি।",
   info1c:"এক্সপ্রেসে বাড়তি ফি যোগ হয় আর ডেলিভারির সময় কমে।",
   info1d:"ক্যাশ অন ডেলিভারি (COD) চার্জ, প্যাকেজিং বা ভ্যাট এই হিসাবে নেই।",
   infoTitle2:"মনে রাখার কথা",
-  info2a:"সব রেট <strong>আনুমানিক</strong> — আসল রেট জানতে কুরিয়ারের হটলাইন বা শাখায় জিজ্ঞেস করো।",
   info2b:"দূরের জেলা, চর বা পাহাড়ি এলাকায় সময় আর চার্জ দুটোই বাড়তে পারে।",
   info2c:"ভঙ্গুর বা দামি জিনিসের জন্য প্যাকেজিং ভালো করে করো আর রসিদটা রেখে দাও।",
-  footStrong:"রেট পরিবর্তন হতে পারে — পাঠানোর আগে কুরিয়ারের কাছে যাচাই করো।",
-  footSrc:"তথ্যসূত্র: কুরিয়ারগুলোর প্রকাশিত আনুমানিক রেট-তালিকা ও সাধারণ বাজার-ধারণা। এই পাতাটি কোনো কুরিয়ারের অফিসিয়াল পাতা নয়।",
+  footSrc:"তথ্যসূত্র: কুরিয়ারগুলোর প্রকাশিত রেট-তালিকা ও সাধারণ বাজার-ধারণা। এই পাতাটি কোনো কুরিয়ারের অফিসিয়াল পাতা নয়।",
   errWeight:"ওজন ০.১ থেকে ৩০ কেজির মধ্যে দাও।",
   cheapest:"সবচেয়ে কম খরচ", fastest:"সবচেয়ে দ্রুত",
   totalApprox:"মোট আনুমানিক", delivery:"ডেলিভারি:", base:"বেস", extraW:"বাড়তি ওজন", expressFee:"এক্সপ্রেস ফি",
   flagCheap:"সবচেয়ে কম", flagFast:"সবচেয়ে দ্রুত",
   noExpressNote:"এই কুরিয়ারে এক্সপ্রেস নেই — রেগুলার রেট ও সময় দেখানো হয়েছে।",
-  allApprox:"সব রেট আনুমানিক", kgSuffix:" কেজি"
+  kgSuffix:" কেজি"
 },
 en:{
   docTitle:"Courier Charge Comparison — Courier Charge Comparer BD",
   docDesc:"Compare estimated parcel charges across 6 couriers within Dhaka, outside Dhaka and nationwide — the cheapest cost and fastest delivery at a glance.",
-  brandTitle:"Courier Charge Comparison", brandSub:"Courier Charge Comparer BD · 6 couriers in one place",
+  brandTitle:"Courier Charge Comparison", brandSub:"6 couriers in one place",
   themeDark:"Dark", themeLight:"Light", themeAria:"Toggle dark mode", langAria:"Switch language / ভাষা বদলাও",
   discTitle:"Rates may change — check with the courier before sending",
   discText:"All rates on this page are approximate, based on published estimates — none is an officially confirmed courier rate. The actual charge may vary with weight, area, cash on delivery and promotions.",
@@ -353,21 +347,19 @@ en:{
   sortAria:"Sorting", sortLabel:"Sort by:", sortPrice:"Lowest price first", sortTime:"Fastest first",
   infoTitle1:"How the charge is calculated",
   info1a:"Base rate up to 1 kg — varies by destination.",
-  info1b:"Extra weight is counted per full kg — for example, 2.3 kg means 2 kg extra.",
+  info1b:"Extra weight is counted per started kg — for example, 2.3 kg means 2 kg extra.",
   info1c:"Express adds an extra fee and shortens the delivery time.",
   info1d:"Cash on delivery (COD) charges, packaging and VAT are not included in this calculation.",
   infoTitle2:"Things to remember",
-  info2a:"All rates are <strong>approximate</strong> — ask the courier hotline or branch for the actual rate.",
   info2b:"For remote districts, char or hilly areas, both the time and the charge may increase.",
   info2c:"Pack fragile or valuable items well and keep the receipt.",
-  footStrong:"Rates may change — check with the courier before sending.",
-  footSrc:"Source: the couriers' published approximate rate lists and general market estimates. This page is not an official page of any courier.",
+  footSrc:"Source: the couriers' published rate lists and general market estimates. This page is not an official page of any courier.",
   errWeight:"Enter a weight between 0.1 and 30 kg.",
   cheapest:"Cheapest", fastest:"Fastest",
   totalApprox:"Total (approx.)", delivery:"Delivery:", base:"Base", extraW:"Extra weight", expressFee:"Express fee",
   flagCheap:"Cheapest", flagFast:"Fastest",
   noExpressNote:"No express service from this courier — regular rate and time shown.",
-  allApprox:"all rates approximate", kgSuffix:" kg"
+  kgSuffix:" kg"
 }};
 const t = k => (STRINGS[lang] && STRINGS[lang][k] !== undefined) ? STRINGS[lang][k] : STRINGS.bn[k];
 const DEST_LABEL = () => ({inside:t("destInside"), outside:t("destOutside"), nationwide:t("destNation")});
@@ -405,7 +397,11 @@ function timeText(r){
 
 function render(){
   const err = $("#error");
-  if(!(state.weight >= 0.1 && state.weight <= 30)){ err.textContent = t("errWeight"); return; }
+  if(!(state.weight >= 0.1 && state.weight <= 30)){
+    err.textContent = t("errWeight");
+    $("#grid").innerHTML = ""; $("#verdict").innerHTML = ""; $("#resultsSub").textContent = "";
+    return;
+  }
   err.textContent = "";
   const rows = COURIERS.map(c => ({c, r: calc(c, state.weight, state.dest, state.type)}));
   // In Express mode only express-capable couriers compete for cheapest/fastest;
@@ -416,7 +412,7 @@ function render(){
   const fastest = eligible.filter(x => x.r.daysMin === fastestMin).sort((a,b)=>a.r.total-b.r.total)[0];
   const cheapRow = eligible.filter(x => x.r.total === cheapest).sort((a,b)=>a.r.daysMin-b.r.daysMin)[0];
 
-  $("#resultsSub").textContent = bnNum(state.weight) + t("kgSuffix") + " · " + DEST_LABEL()[state.dest] + " · " + TYPE_LABEL()[state.type] + " — " + t("allApprox");
+  $("#resultsSub").textContent = bnNum(state.weight) + t("kgSuffix") + " · " + DEST_LABEL()[state.dest] + " · " + TYPE_LABEL()[state.type];
   $("#verdict").innerHTML =
     `<div class="sum-cell"><small>${t("cheapest")}</small><b>${cheapRow.c.name} · <span class="ac">${fmt(cheapRow.r.total)}</span></b><span class="sum-meta">${timeText(cheapRow.r)} · ${cheapRow.r.useExpress ? t("typeExpress") : t("typeRegular")}</span></div>` +
     `<div class="sum-cell"><small>${t("fastest")}</small><b>${fastest.c.name} · <span class="ac">${timeText(fastest.r)}</span></b><span class="sum-meta">${fmt(fastest.r.total)} · ${fastest.r.useExpress ? t("typeExpress") : t("typeRegular")}</span></div>`;
@@ -462,12 +458,11 @@ $("#sortPrice").addEventListener("click", ()=>{ state.sort="price"; $("#sortPric
 $("#sortTime").addEventListener("click", ()=>{ state.sort="time"; $("#sortTime").setAttribute("aria-pressed","true"); $("#sortPrice").setAttribute("aria-pressed","false"); render(); });
 $("#calcForm").addEventListener("submit", e=>{ e.preventDefault(); render(); });
 $("#resetBtn").addEventListener("click", ()=>{
-  state.weight=1; state.dest="inside"; state.type="regular"; state.sort="price";
-  wInput.value=1; wRange.value=1;
+  state.dest="inside"; state.type="regular"; state.sort="price";
   document.querySelectorAll("#destSeg button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===0)));
   document.querySelectorAll("#typeSeg button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===0)));
   $("#sortPrice").setAttribute("aria-pressed","true"); $("#sortTime").setAttribute("aria-pressed","false");
-  render();
+  setWeight(1);
 });
 /* ---- Language ---- */
 function applyLang(){
