@@ -1,28 +1,30 @@
-# Courier Charge Comparer BD — কুরিয়ার চার্জ তুলনা
+# Courier Charge Comparer BD
 
-ঢাকার ভিতরে, ঢাকার বাইরে ও সারা দেশে পার্সেল পাঠানোর আনুমানিক চার্জ এক জায়গায় তুলনা করো।
+Compare approximate parcel delivery charges across Bangladesh in one place — inside Dhaka, outside Dhaka, and nationwide.
 
-## যা করে
+Live demo: https://nafiz-xd.github.io/courier-charge-comparer-bd/
 
-- ওজন (০.১–৩০ কেজি), গন্তব্য (ঢাকার ভিতরে / ঢাকার বাইরে / সারা দেশ) আর ডেলিভারির ধরন (রেগুলার / এক্সপ্রেস) দিলেই হিসাব হয়
-- ৬টি কুরিয়ারের তুলনা: Sundarban Courier, SA Paribahan, Pathao Parcel, RedX, Paperfly, Steadfast
-- **সবচেয়ে কম খরচ** আর **সবচেয়ে দ্রুত** অপশন আলাদা ব্যাজ ও হাইলাইটে দেখায়
-- প্রতিটি কুরিয়ারের ভাঙা হিসাব: বেস রেট (১ কেজি পর্যন্ত) + বাড়তি প্রতি কেজি + এক্সপ্রেস ফি = মোট
-- প্রতিটি কুরিয়ারের আনুমানিক ডেলিভারির সময়
-- দাম বা সময় অনুযায়ী সাজানো যায়; ডার্ক মোড আছে; মোবাইলে পুরো responsive
+## What it does
 
-## হিসাবের নিয়ম
+- Enter weight (0.1–30 kg), destination (Inside Dhaka / Outside Dhaka / Nationwide) and delivery type (Regular / Express) to get the calculation
+- Compares 6 couriers: Sundarban Courier, SA Paribahan, Pathao Parcel, RedX, Paperfly, Steadfast
+- Shows the **cheapest** and **fastest** options with separate badges and highlighting
+- Per-courier breakdown: base rate (up to 1 kg) + extra per kg + express fee = total
+- Estimated delivery time for each courier
+- Sort by price or time; dark mode; fully responsive on mobile
 
-- ১ কেজি পর্যন্ত বেস রেট; বাড়তি ওজন প্রতি পূর্ণ কেজি হিসাবে ধরা হয় (যেমন ২.৩ কেজি মানে ২ কেজি বাড়তি)
-- এক্সপ্রেসে বাড়তি ফি যোগ হয়, সময় কমে; সুন্দরবন ও এস এ পরিবহনে এক্সপ্রেস নেই — ওদের ক্ষেত্রে রেগুলার রেটই দেখায়, আর এক্সপ্রেস মোডে ওরা "সবচেয়ে কম / দ্রুত"-এর দৌড়ে থাকে না
-- COD চার্জ, প্যাকেজিং ও ভ্যাট এই হিসাবে নেই
+## How the calculation works
 
-## গুরুত্বপূর্ণ সতর্কতা
+- Base rate covers up to 1 kg; extra weight is charged per full kg (e.g. 2.3 kg counts as 2 kg extra)
+- Express adds a fee and shortens the time; Sundarban and SA Paribahan have no express service — they show regular rates, and in Express mode they do not compete for "cheapest / fastest"
+- COD charges, packaging and VAT are not included in this calculation
 
-> **Rate poriborton hote pare — pathanor age courier-er kache verify koro।**
+## Important warning
 
-এই পাতার সব রেট **আনুমানিক** — কুরিয়ারগুলোর প্রকাশিত ধারণা ও সাধারণ বাজার-রেটের উপর ভিত্তি করে সাজানো। কোনোটিই অফিসিয়াল নিশ্চিত রেট নয়। আসল চার্জ জানতে পাঠানোর আগে সংশ্লিষ্ট কুরিয়ারের কাছে যাচাই করে নাও।
+> **Rates can change — verify with the courier before sending.**
 
-## চালানো
+All rates on this page are **approximate**, based on the couriers' published estimates and general market rates. None of them are confirmed official rates. Check with the courier before sending to get the actual charge.
 
-কোনো build step লাগে না — `index.html` ব্রাউজারে খুললেই চলবে, GitHub Pages-এ main/root থেকে সরাসরি কাজ করে।
+## Running it
+
+No build step needed — open `index.html` in a browser; it works directly from GitHub Pages (main/root).
