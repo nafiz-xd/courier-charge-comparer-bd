@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কুরিয়ার চার্জ তুলনা — Courier Charge Comparer BD</title>
+<meta name="description" content="ঢাকার ভিতরে, ঢাকার বাইরে ও সারা দেশে পার্সেল পাঠানোর আনুমানিক চার্জ ৬টি কুরিয়ারের মধ্যে তুলনা করো — সবচেয়ে কম খরচ ও সবচেয়ে দ্রুত ডেলিভারি এক নজরে।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ---- Design tokens (semantic, Figma-style) ---- */
+:root{
+  --paper:#FAF6EE; --surface:#FFFDF8; --surface-2:#F1EBDD; --surface-3:#E7DFCC;
+  --ink:#1C1917; --ink-2:#44403C; --ink-3:#78716C;
+  --line:rgba(28,25,23,.12);
+  --teal:#7C3AED; --teal-dark:#0B5E57; --teal-soft:#E0F2EF;
+  --amber:#B45309; --amber-soft:#FDF0DA;
+  --good:#15803D; --good-soft:#E4F3E8;
+  --danger:#B91C1C;
+  --radius-lg:20px; --radius-md:14px; --radius-sm:10px;
+  --font-head:"Baloo Da 2","Hind Siliguri",system-ui,sans-serif;
+  --font-body:"Hind Siliguri",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+[data-theme="dark"]{
+  --paper:#141210; --surface:#1E1B18; --surface-2:#2A2622; --surface-3:#37312B;
+  --ink:#F5F1E8; --ink-2:#D6CFC2; --ink-3:#A39A8B;
+  --line:rgba(245,241,232,.14);
+  --teal:#2DD4BF; --teal-dark:#5EEAD4; --teal-soft:#123B36;
+  --amber:#FBBF24; --amber-soft:#3A2E14;
+  --good:#4ADE80; --good-soft:#122E1B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";display:block;height:6px;background:repeating-linear-gradient(90deg,var(--teal) 0 28px,var(--amber) 28px 34px,var(--paper) 34px 40px);opacity:.9}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+/* ---- Header ---- */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:44px;height:44px;border-radius:12px;background:var(--teal);display:grid;place-items:center;flex:none}
+.brand-mark svg{width:26px;height:26px;stroke:#fff}
+.brand h1{font-family:var(--font-head);font-size:clamp(1.15rem,3.4vw,1.5rem);font-weight:700;line-height:1.2}
+.brand p{font-size:.85rem;color:var(--ink-3)}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-family:var(--font-body);font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
+.icon-btn:hover{background:var(--surface-2)}
+.icon-btn:active{transform:scale(.97)}
+.icon-btn svg{width:16px;height:16px;stroke:currentColor}
+/* ---- Disclaimer (always visible, top) ---- */
+.disclaimer{margin:16px 0 24px;background:var(--amber-soft);border:1px solid rgba(180,83,9,.35);border-left:4px solid var(--amber);border-radius:var(--radius-md);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.disclaimer svg{width:20px;height:20px;stroke:var(--amber);flex:none;margin-top:2px}
+.disclaimer strong{font-size:1rem}
+.disclaimer p{font-size:.92rem;color:var(--ink-2);margin-top:2px}
+/* ---- Hero split ---- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start;margin-bottom:28px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero-copy h2{font-family:var(--font-head);font-size:clamp(1.9rem,5.2vw,3rem);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.hero-copy h2 em{font-style:normal;color:var(--teal)}
+.hero-copy>p{margin-top:12px;color:var(--ink-2);max-width:56ch;font-size:1.02rem}
+.route-line{margin-top:20px;display:flex;align-items:center;gap:0}
+.route-line .dot{width:12px;height:12px;border-radius:50%;background:var(--teal);flex:none}
+.route-line .dot.end{background:var(--amber)}
+.route-line .dash{flex:1;border-top:2px dashed var(--ink-3);opacity:.55}
+.route-line span{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-3);padding:0 10px;white-space:nowrap}
+.fact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:14px}
+.fact b{font-family:var(--font-mono);font-size:1.35rem;font-weight:600;display:block}
+.fact span{font-size:.82rem;color:var(--ink-3)}
+/* ---- Calculator card ---- */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;box-shadow:0 2px 12px rgba(28,25,23,.06)}
+.calc h3{font-family:var(--font-head);font-size:1.25rem;margin-bottom:4px}
+.calc .sub{font-size:.9rem;color:var(--ink-3);margin-bottom:20px}
+.field{margin-bottom:20px}
+.field>label{display:block;font-weight:600;font-size:.95rem;margin-bottom:8px}
+.weight-row{display:flex;gap:12px;align-items:center}
+.weight-row input[type=number]{width:120px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--ink);font-family:var(--font-mono);font-size:1.1rem;font-weight:600}
+.weight-row input[type=number]:focus,.seg button:focus-visible,.icon-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.weight-row span{color:var(--ink-3);font-size:.9rem}
+input[type=range]{width:100%;accent-color:var(--teal);margin-top:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);border-radius:999px;padding:5px 12px;font-size:.85rem;font-family:var(--font-body);cursor:pointer;transition:background-color 120ms var(--ease),color 120ms var(--ease)}
+.chip:hover,.chip[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg button{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);border-radius:var(--radius-sm);padding:11px 8px;font-family:var(--font-body);font-size:.92rem;font-weight:500;cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease),border-color 150ms var(--ease)}
+.seg button small{display:block;font-size:.78rem;color:var(--ink-3);font-weight:400}
+.seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg button[aria-pressed="true"] small{color:rgba(255,255,255,.8)}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:.82rem;color:var(--ink-3);margin-top:8px}
+.calc-actions{display:flex;gap:10px;margin-top:4px}
+.btn-primary{flex:1;background:var(--teal);color:#fff;border:0;border-radius:var(--radius-sm);padding:13px 16px;font-family:var(--font-head);font-size:1.05rem;font-weight:600;cursor:pointer;transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink-2);border-radius:var(--radius-sm);padding:13px 16px;font-family:var(--font-body);font-size:.95rem;cursor:pointer}
+.btn-ghost:hover{background:var(--surface-2)}
+.error{color:var(--danger);font-size:.88rem;margin-top:10px;min-height:1.2em}
+/* ---- Verdict strip ---- */
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+@media(max-width:640px){.verdict{grid-template-columns:1fr}}
+.verdict-card{border-radius:var(--radius-lg);padding:20px;display:flex;gap:14px;align-items:flex-start}
+.verdict-card.cheap{background:var(--good-soft);border:1px solid rgba(21,128,61,.3)}
+.verdict-card.fast{background:var(--teal-soft);border:1px solid rgba(15,118,110,.3)}
+.verdict-card .v-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--surface)}
+.verdict-card .v-ic svg{width:22px;height:22px;stroke:var(--teal)}
+.verdict-card small{font-size:.82rem;color:var(--ink-3);display:block}
+.verdict-card b{font-family:var(--font-head);font-size:1.3rem;line-height:1.25;display:block}
+.verdict-card .v-price{font-family:var(--font-mono);font-size:1.5rem;font-weight:600;margin-top:4px}
+.verdict-card p{font-size:.88rem;color:var(--ink-2);margin-top:2px}
+/* ---- Results toolbar ---- */
+.results-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.results-head h2{font-family:var(--font-head);font-size:clamp(1.3rem,3vw,1.6rem)}
+.results-head p{color:var(--ink-3);font-size:.9rem;margin-top:2px}
+.sort{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--ink-3)}
+.sort button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 14px;font-family:var(--font-body);font-size:.88rem;cursor:pointer}
+.sort button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* ---- Courier cards: RAM grid ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px;position:relative;transition:transform 200ms var(--ease),border-color 200ms var(--ease)}
+.card:hover{transform:translateY(-2px)}
+.card.is-cheapest{border:2px solid var(--good)}
+.card.is-fastest{border:2px solid var(--teal)}
+.card.is-cheapest.is-fastest{border:2px solid var(--teal);box-shadow:inset 0 0 0 1px var(--good)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card-top h3{font-family:var(--font-head);font-size:1.15rem;line-height:1.25}
+.card-top .tag{font-size:.8rem;color:var(--ink-3)}
+.badges{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none}
+.badge{font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge.cheap{background:var(--good);color:#fff}
+.badge.fast{background:var(--teal);color:#fff}
+.tape{position:absolute;top:-11px;left:20px;background:var(--amber);color:#fff;font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:4px;letter-spacing:.02em}
+.total-row{display:flex;align-items:baseline;justify-content:space-between;border-top:1px dashed var(--line);padding-top:12px}
+.total-row .taka{font-family:var(--font-mono);font-size:1.7rem;font-weight:600;font-variant-numeric:tabular-nums}
+.total-row small{color:var(--ink-3);font-size:.82rem}
+.breakdown{font-size:.9rem;color:var(--ink-2);display:grid;gap:4px}
+.breakdown div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.breakdown div span:last-child{font-family:var(--font-mono)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.86rem;color:var(--ink-2)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta svg{width:15px;height:15px;stroke:var(--ink-3)}
+.approx{font-size:.78rem;color:var(--ink-3);border-top:1px solid var(--line);padding-top:10px}
+.card .note{font-size:.84rem;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:8px 10px}
+/* ---- How it works / rates note ---- */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+@media(max-width:720px){.info{grid-template-columns:1fr}}
+.info section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 22px}
+.info h3{font-family:var(--font-head);font-size:1.1rem;margin-bottom:10px}
+.info ol,.info ul{padding-left:20px;color:var(--ink-2);display:grid;gap:6px;font-size:.94rem}
+.info li::marker{color:var(--teal);font-weight:600}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:20px;color:var(--ink-3);font-size:.86rem;display:grid;gap:8px}
+footer strong{color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+    </div>
+    <div>
+      <h1>কুরিয়ার চার্জ তুলনা</h1>
+      <p>Courier Charge Comparer BD · ৬টি কুরিয়ার, এক জায়গায়</p>
+    </div>
+  </div>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="ডার্ক মোড বদলাও">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <span id="themeLabel">ডার্ক</span>
+  </button>
+</header>
+
+<div class="disclaimer" role="note">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+  <div>
+    <strong>Rate poriborton hote pare — pathanor age courier-er kache verify koro</strong>
+    <p>এই পাতার সব রেট আনুমানিক ও প্রকাশিত ধারণার উপর ভিত্তি করে সাজানো — কোনোটিই কুরিয়ারের অফিসিয়াল নিশ্চিত রেট নয়। ওজন, এলাকা, ক্যাশ অন ডেলিভারি আর প্রমোশনের উপর আসল চার্জ বদলাতে পারে।</p>
+  </div>
+</div>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <h2>পার্সেল পাঠানোর আগে<br><em>চার্জটা মিলিয়ে নাও</em></h2>
+    <p>ওজন আর গন্তব্য দিলেই সুন্দরবন, এস এ পরিবহন, পাঠাও, রেডএক্স, পেপারফ্লাই আর স্টেডফাস্ট — ছয় কুরিয়ারের আনুমানিক চার্জ, ভাঙা হিসাব আর ডেলিভারির সময় একসাথে দেখাবে।</p>
+    <div class="route-line" aria-hidden="true">
+      <span class="dot"></span><span class="dash"></span><span>ঢাকা → গন্তব্য</span><span class="dash"></span><span class="dot end"></span>
+    </div>
+    <div class="fact-row">
+      <div class="fact"><b>৬টি</b><span>কুরিয়ার তুলনা</span></div>
+      <div class="fact"><b>৩টি</b><span>গন্তব্য এলাকা</span></div>
+      <div class="fact"><b>৳৬০</b><span>থেকে শুরু, ঢাকার ভিতরে*</span></div>
+    </div>
+    <p style="font-size:.8rem;color:var(--ink-3);margin-top:10px">* আনুমানিক শুরুর রেট, ১ কেজি পর্যন্ত, রেগুলার ডেলিভারি।</p>
+  </div>
+
+  <form class="calc" id="calcForm" novalidate>
+    <h3>তোমার পার্সেল</h3>
+    <p class="sub">ওজন, গন্তব্য আর ডেলিভারির ধরন বাছো — হিসাব সাথে সাথে বদলাবে।</p>
+
+    <div class="field">
+      <label for="weight">পার্সেলের ওজন</label>
+      <div class="weight-row">
+        <input type="number" id="weight" min="0.1" max="30" step="0.1" value="1" inputmode="decimal" aria-describedby="weightHint">
+        <span>কেজি</span>
+      </div>
+      <input type="range" id="weightRange" min="0.1" max="10" step="0.1" value="1" aria-label="ওজন স্লাইডার">
+      <div class="chips" role="group" aria-label="ওজনের দ্রুত বাছাই">
+        <button type="button" class="chip" data-w="0.5">০.৫ কেজি</button>
+        <button type="button" class="chip" data-w="1">১ কেজি</button>
+        <button type="button" class="chip" data-w="2">২ কেজি</button>
+        <button type="button" class="chip" data-w="5">৫ কেজি</button>
+      </div>
+      <p class="hint" id="weightHint">০.১ থেকে ৩০ কেজি পর্যন্ত। ১ কেজির বেশি হলে বাড়তি প্রতি কেজির চার্জ যোগ হয়।</p>
+    </div>
+
+    <div class="field">
+      <label id="destLabel">গন্তব্য</label>
+      <div class="seg" role="group" aria-labelledby="destLabel" id="destSeg">
+        <button type="button" data-dest="inside" aria-pressed="true">ঢাকার ভিতরে<small>সিটি ডেলিভারি</small></button>
+        <button type="button" data-dest="outside" aria-pressed="false">ঢাকার বাইরে<small>জেলা শহর</small></button>
+        <button type="button" data-dest="nationwide" aria-pressed="false">সারা দেশ<small>সব জেলা</small></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label id="typeLabel">ডেলিভারির ধরন</label>
+      <div class="seg two" role="group" aria-labelledby="typeLabel" id="typeSeg">
+        <button type="button" data-type="regular" aria-pressed="true">রেগুলার<small>সাধারণ সময়ে</small></button>
+        <button type="button" data-type="express" aria-pressed="false">এক্সপ্রেস<small>দ্রুত, বাড়তি চার্জ</small></button>
+      </div>
+      <p class="hint" id="expressHint">সুন্দরবন ও এস এ পরিবহনে এক্সপ্রেস সার্ভিস নেই — ওদের কার্ডে রেগুলার রেটই দেখাবে।</p>
+    </div>
+
+    <div class="calc-actions">
+      <button class="btn-primary" type="submit">চার্জ তুলনা করো</button>
+      <button class="btn-ghost" type="button" id="resetBtn">রিসেট</button>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+</section>
+
+<section aria-live="polite">
+  <div class="verdict" id="verdict"></div>
+  <div class="results-head">
+    <div>
+      <h2 id="resultsTitle">সব কুরিয়ারের চার্জ</h2>
+      <p id="resultsSub"></p>
+    </div>
+    <div class="sort" role="group" aria-label="সাজানো">
+      <span>সাজাও:</span>
+      <button type="button" id="sortPrice" aria-pressed="true">কম দাম আগে</button>
+      <button type="button" id="sortTime" aria-pressed="false">দ্রুত আগে</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="info">
+  <section>
+    <h3>হিসাবটা যেভাবে হয়</h3>
+    <ol>
+      <li>১ কেজি পর্যন্ত বেস রেট — গন্তব্য অনুযায়ী আলাদা।</li>
+      <li>বাড়তি ওজন প্রতি পূর্ণ কেজি হিসাবে ধরা হয় — যেমন ২.৩ কেজি মানে ২ কেজি বাড়তি।</li>
+      <li>এক্সপ্রেসে বাড়তি ফি যোগ হয় আর ডেলিভারির সময় কমে।</li>
+      <li>ক্যাশ অন ডেলিভারি (COD) চার্জ, প্যাকেজিং বা ভ্যাট এই হিসাবে নেই।</li>
+    </ol>
+  </section>
+  <section>
+    <h3>মনে রাখার কথা</h3>
+    <ul>
+      <li>সব রেট <strong>আনুমানিক</strong> — আসল রেট জানতে কুরিয়ারের হটলাইন বা শাখায় জিজ্ঞেস করো।</li>
+      <li>দূরের জেলা, চর বা পাহাড়ি এলাকায় সময় আর চার্জ দুটোই বাড়তে পারে।</li>
+      <li>ভঙ্গুর বা দামি জিনিসের জন্য প্যাকেজিং ভালো করে করো আর রসিদটা রেখে দাও।</li>
+    </ul>
+  </section>
+</div>
+</main>
+
+<footer>
+  <p><strong>Rate poriborton hote pare — pathanor age courier-er kache verify koro।</strong></p>
+  <p>তথ্যসূত্র: কুরিয়ারগুলোর প্রকাশিত আনুমানিক রেট-তালিকা ও সাধারণ বাজার-ধারণা; এই পাতাটি কোনো কুরিয়ারের অফিসিয়াল পাতা নয় এবং কোনো রেটের নিশ্চয়তা দেয় না। Courier Charge Comparer BD — ঢাকার ভিতরে, ঢাকার বাইরে ও সারা দেশের পার্সেল চার্জের আনুমানিক তুলনা।</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* Approximate published-style rates (BDT). base = up to 1 kg. perKg = each extra started kg.
+   time = [minDays, maxDays] regular. express cuts time, adds expressFee. */
+const COURIERS = [
+  {name:"Pathao Parcel", tag:"অ্যাপ-ভিত্তিক, শহরে দ্রুত", base:{inside:60, outside:100, nationwide:120}, perKg:{inside:15, outside:20, nationwide:25}, expressFee:50, express:true,  time:{inside:[0,1], outside:[1,2], nationwide:[2,3]}, expressTime:{inside:[0,0], outside:[1,1], nationwide:[1,2]}},
+  {name:"Steadfast", tag:"ই-কমার্স পার্সেলে জনপ্রিয়", base:{inside:60, outside:100, nationwide:120}, perKg:{inside:10, outside:20, nationwide:20}, expressFee:40, express:true,  time:{inside:[0,1], outside:[1,2], nationwide:[2,4]}, expressTime:{inside:[0,0], outside:[1,1], nationwide:[1,2]}},
+  {name:"Paperfly", tag:"ডোরস্টেপ ডেলিভারি", base:{inside:65, outside:105, nationwide:125}, perKg:{inside:15, outside:20, nationwide:25}, expressFee:50, express:true,  time:{inside:[1,1], outside:[1,2], nationwide:[2,3]}, expressTime:{inside:[0,1], outside:[1,1], nationwide:[1,2]}},
+  {name:"RedX", tag:"দেশজুড়ে নেটওয়ার্ক", base:{inside:70, outside:110, nationwide:130}, perKg:{inside:15, outside:25, nationwide:30}, expressFee:60, express:true,  time:{inside:[1,2], outside:[2,3], nationwide:[2,4]}, expressTime:{inside:[0,1], outside:[1,2], nationwide:[1,3]}},
+  {name:"Sundarban Courier", tag:"শাখা-ভিত্তিক, সারা দেশ", base:{inside:80, outside:120, nationwide:130}, perKg:{inside:20, outside:30, nationwide:30}, expressFee:0, express:false, time:{inside:[1,2], outside:[2,3], nationwide:[3,5]}, expressTime:null},
+  {name:"SA Paribahan", tag:"শাখা-ভিত্তিক, সারা দেশ", base:{inside:90, outside:130, nationwide:140}, perKg:{inside:25, outside:35, nationwide:35}, expressFee:0, express:false, time:{inside:[1,2], outside:[2,4], nationwide:[3,5]}, expressTime:null}
+];
+const DEST_LABEL = {inside:"ঢাকার ভিতরে", outside:"ঢাকার বাইরে", nationwide:"সারা দেশ"};
+const TYPE_LABEL = {regular:"রেগুলার", express:"এক্সপ্রেস"};
+
+const state = {weight:1, dest:"inside", type:"regular", sort:"price"};
+const $ = s => document.querySelector(s);
+const fmt = n => "৳" + n.toLocaleString("en-IN");
+const bnNum = n => n.toLocaleString("bn-BD");
+
+function calc(c, weight, dest, type){
+  const extraKg = Math.max(0, Math.ceil(weight - 1));
+  const base = c.base[dest];
+  const perKg = c.perKg[dest];
+  const extraCost = extraKg * perKg;
+  const useExpress = type === "express" && c.express;
+  const fee = useExpress ? c.expressFee : 0;
+  const total = base + extraCost + fee;
+  const t = useExpress ? c.expressTime[dest] : c.time[dest];
+  return {base, perKg, extraKg, extraCost, fee, total, useExpress, daysMin:t[0], daysMax:t[1]};
+}
+function timeText(r){
+  if(r.daysMin === 0 && r.daysMax === 0) return "আজই";
+  if(r.daysMin === 0) return "আজ – " + bnNum(r.daysMax) + " দিন";
+  if(r.daysMin === r.daysMax) return bnNum(r.daysMin) + " দিন";
+  return bnNum(r.daysMin) + "–" + bnNum(r.daysMax) + " দিন";
+}
+
+function render(){
+  const err = $("#error");
+  if(!(state.weight >= 0.1 && state.weight <= 30)){ err.textContent = "ওজন ০.১ থেকে ৩০ কেজির মধ্যে দাও।"; return; }
+  err.textContent = "";
+  const rows = COURIERS.map(c => ({c, r: calc(c, state.weight, state.dest, state.type)}));
+  // In Express mode only express-capable couriers compete for cheapest/fastest;
+  // Sundarban / SA Paribahan show their regular rate with a note and cannot win.
+  const eligible = rows.filter(x => state.type === "regular" || x.c.express);
+  const cheapest = Math.min(...eligible.map(x => x.r.total));
+  const fastestMin = Math.min(...eligible.map(x => x.r.daysMin));
+  const fastest = eligible.filter(x => x.r.daysMin === fastestMin).sort((a,b)=>a.r.total-b.r.total)[0];
+  const cheapRow = eligible.filter(x => x.r.total === cheapest).sort((a,b)=>a.r.daysMin-b.r.daysMin)[0];
+
+  $("#resultsSub").textContent = bnNum(state.weight) + " কেজি · " + DEST_LABEL[state.dest] + " · " + TYPE_LABEL[state.type] + " — সব রেট আনুমানিক";
+  $("#verdict").innerHTML =
+    `<div class="verdict-card cheap"><div class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></div><div><small>সবচেয়ে কম খরচ</small><b>${cheapRow.c.name}</b><div class="v-price">${fmt(cheapRow.r.total)}</div><p>${timeText(cheapRow.r)} · ${cheapRow.r.useExpress ? "এক্সপ্রেস" : "রেগুলার"}</p></div></div>` +
+    `<div class="verdict-card fast"><div class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div><div><small>সবচেয়ে দ্রুত</small><b>${fastest.c.name}</b><div class="v-price">${timeText(fastest.r)}</div><p>${fmt(fastest.r.total)} · ${fastest.r.useExpress ? "এক্সপ্রেস" : "রেগুলার"}</p></div></div>`;
+
+  const sorted = [...rows].sort((a,b)=> state.sort==="price" ? a.r.total-b.r.total || a.r.daysMin-b.r.daysMin : a.r.daysMin-b.r.daysMin || a.r.total-b.r.total);
+  $("#grid").innerHTML = sorted.map(({c,r})=>{
+    const isCheap = (state.type === "regular" || c.express) && r.total === cheapest, isFast = c === fastest.c;
+    return `<article class="card${isCheap?" is-cheapest":""}${isFast?" is-fastest":""}">
+      ${isCheap?'<span class="tape">সবচেয়ে কম খরচ</span>':""}
+      <div class="card-top"><div><h3>${c.name}</h3><p class="tag">${c.tag}</p></div>
+      <div class="badges">${isCheap?'<span class="badge cheap">সবচেয়ে কম</span>':""}${isFast?'<span class="badge fast">সবচেয়ে দ্রুত</span>':""}</div></div>
+      <div class="total-row"><div><small>মোট আনুমানিক চার্জ</small><div class="taka">${fmt(r.total)}</div></div><small>${timeText(r)}</small></div>
+      <div class="breakdown">
+        <div><span>বেস রেট (১ কেজি পর্যন্ত)</span><span>${fmt(r.base)}</span></div>
+        <div><span>বাড়তি ওজন (${bnNum(r.extraKg)} কেজি × ${fmt(r.perKg)})</span><span>${fmt(r.extraCost)}</span></div>
+        ${r.fee?`<div><span>এক্সপ্রেস ফি</span><span>${fmt(r.fee)}</span></div>`:""}
+      </div>
+      <div class="meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ডেলিভারি: ${timeText(r)}</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>${r.useExpress?"এক্সপ্রেস":"রেগুলার"}</span>
+      </div>
+      ${state.type==="express" && !c.express ? `<p class="note">এই কুরিয়ারে এক্সপ্রেস নেই — রেগুলার রেট ও সময় দেখানো হয়েছে।</p>`:""}
+      <p class="approx">আনুমানিক রেট — আসল চার্জ যাচাই করে নাও।</p>
+    </article>`;
+  }).join("");
+}
+
+/* ---- Controls ---- */
+const wInput = $("#weight"), wRange = $("#weightRange");
+function setWeight(v, fromRange){
+  state.weight = Math.round(v*10)/10;
+  wInput.value = state.weight;
+  if(!fromRange) wRange.value = Math.min(state.weight, 10);
+  document.querySelectorAll(".chip").forEach(ch=>ch.setAttribute("aria-pressed", String(+ch.dataset.w === state.weight)));
+  render();
+}
+wInput.addEventListener("input", ()=> setWeight(parseFloat(wInput.value) || 0));
+wRange.addEventListener("input", ()=> setWeight(parseFloat(wRange.value), true));
+document.querySelectorAll(".chip").forEach(ch=> ch.addEventListener("click", ()=> setWeight(+ch.dataset.w)));
+function segWire(id, key){
+  document.querySelectorAll("#"+id+" button").forEach(b=> b.addEventListener("click", ()=>{
+    document.querySelectorAll("#"+id+" button").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true"); state[key]=b.dataset.dest||b.dataset.type; render();
+  }));
+}
+segWire("destSeg","dest"); segWire("typeSeg","type");
+$("#sortPrice").addEventListener("click", ()=>{ state.sort="price"; $("#sortPrice").setAttribute("aria-pressed","true"); $("#sortTime").setAttribute("aria-pressed","false"); render(); });
+$("#sortTime").addEventListener("click", ()=>{ state.sort="time"; $("#sortTime").setAttribute("aria-pressed","true"); $("#sortPrice").setAttribute("aria-pressed","false"); render(); });
+$("#calcForm").addEventListener("submit", e=>{ e.preventDefault(); render(); });
+$("#resetBtn").addEventListener("click", ()=>{
+  state.weight=1; state.dest="inside"; state.type="regular"; state.sort="price";
+  wInput.value=1; wRange.value=1;
+  document.querySelectorAll("#destSeg button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===0)));
+  document.querySelectorAll("#typeSeg button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===0)));
+  $("#sortPrice").setAttribute("aria-pressed","true"); $("#sortTime").setAttribute("aria-pressed","false");
+  render();
+});
+/* ---- Theme ---- */
+const themeBtn = $("#themeBtn");
+function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); $("#themeLabel").textContent = t==="dark" ? "লাইট" : "ডার্ক"; try{localStorage.setItem("ccc-theme",t);}catch(e){} }
+let saved = "light"; try{ saved = localStorage.getItem("ccc-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light"); }catch(e){}
+applyTheme(saved);
+themeBtn.addEventListener("click", ()=> applyTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light":"dark"));
+render();
+</script>
+</body>
+</html>
